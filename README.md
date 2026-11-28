@@ -9,8 +9,8 @@ administration.
 | Hosted UI | `<HOSTED_UI_URL>` (replace before submission) |
 | Hosted API | `<HOSTED_API_URL>` (replace before submission) |
 | Browser login | `<HOSTED_UI_URL>/login` |
-| API repository | `<API_REPOSITORY_URL>` (replace before submission) |
-| UI repository | `<UI_REPOSITORY_URL>` (replace before submission) |
+| API repository | https://github.com/vadlamaniuday/wms-backend |
+| UI repository | https://github.com/vadlamaniuday/wms-frontend |
 
 ## Features
 
