@@ -6,9 +6,9 @@ administration.
 
 | Item | URL |
 | --- | --- |
-| Hosted UI | `<HOSTED_UI_URL>` (replace before submission) |
-| Hosted API | `<HOSTED_API_URL>` (replace before submission) |
-| Browser login | `<HOSTED_UI_URL>/login` |
+| Hosted UI | https://wms-frontend-flax.vercel.app |
+| Hosted API | https://wms-api-5ed0.onrender.com |
+| Browser login | https://wms-frontend-flax.vercel.app/login |
 | API repository | https://github.com/vadlamaniuday/wms-backend |
 | UI repository | https://github.com/vadlamaniuday/wms-frontend |
 
@@ -186,9 +186,16 @@ The UI is designed for Vercel:
 - `vercel.json` rewrites client routes to `index.html`;
 - set `VITE_API_BASE_URL` to the hosted API URL before the build.
 
-The API runs on Render with Neon PostgreSQL; see the API README. Free tiers may
-cold-start after inactivity. This affects the hosted demonstration only, not
-local evaluation.
+The API runs on Render with a free Render PostgreSQL instance; see the API
+README. The hosted UI was deployed from the submitted commit with the Vercel
+CLI. Free tiers may cold-start after inactivity, and the free Render database
+expires on **2026-12-28**, which covers the required 14-day demonstration
+window. These limits affect the hosted demonstration only, not local evaluation.
+
+Hosted verification on 2026-11-28: all three roles signed in; the map exposed
+25 cells; the auditor chart rendered two series; shuttle values loaded; the
+admin user table listed the three demo accounts; no browser console or CORS
+errors were observed.
 
 ## Known limitations
 
@@ -211,3 +218,7 @@ local evaluation.
 - The main JS bundle is about 556 KB minified; Dashboard and other pages are
   lazy-loaded into separate chunks.
 - Automated browser coverage is Chromium only, with a mobile viewport test.
+- The hosted UI is a CLI deployment, not a GitHub auto-deploy integration. A new
+  push requires a redeploy to update the hosted site.
+- The free Render PostgreSQL instance expires on 2026-12-28 and the free Render
+  web service sleeps after inactivity, causing cold-start delays.

@@ -331,8 +331,16 @@ Not required by the brief and intentionally not implemented:
 
 - Local evaluation uses SQLite through `SQLITE_PATH`; the seed is idempotent and
   creates no duplicate demo data.
-- Hosting uses PostgreSQL via `DATABASE_URL`. The API runs under Gunicorn, with
-  `DEBUG=0`, WhiteNoise for admin assets and explicit allowed hosts/origins.
-- Free hosted services may sleep and cold-start; that only affects the manual
-  hosted demo, not the local Playwright run.
-- The UI is a static Vite build on Vercel with an SPA rewrite.
+- Hosting uses a free **Render PostgreSQL** instance via `DATABASE_URL`. The API
+  runs on a free Render web service under Gunicorn, with `DEBUG=0`, WhiteNoise
+  for admin assets and explicit allowed hosts/origins. The hosted API is
+  `https://wms-api-5ed0.onrender.com`.
+- The free database expires on 2026-12-28, which covers the required 14-day
+  hosted demonstration. The free web service sleeps and cold-starts after
+  inactivity; that affects only the manual hosted demo, not local evaluation.
+- The UI is a static Vite build on Vercel with an SPA rewrite, deployed with the
+  Vercel CLI and built against the hosted API URL:
+  `https://wms-frontend-flax.vercel.app`. Because GitHub auto-deploy is not
+  connected, a new commit requires a redeploy to update the hosted site.
+- The same source runs locally with SQLite; no application behaviour depends on
+  the hosting provider.

@@ -76,11 +76,34 @@ that direction and then verified through execution.
    installs Chromium itself and is unaffected; no security setting was changed
    in the repositories.
 
+## Hosted deployment verification
+
+- **API:** Render web service `https://wms-api-5ed0.onrender.com`, deployed from
+  the public GitHub repository. `/health/` reports `ok`, all seeded demo accounts
+  log in, the API returns 25 locations and a seven-point history.
+- **Database:** Render PostgreSQL free instance, connected through `DATABASE_URL`
+  with no application code changes. It expires on 2026-12-28, which covers the
+  required 14-day hosted demonstration window.
+- **UI:** Vercel production deployment
+  `https://wms-frontend-flax.vercel.app`, built with
+  `VITE_API_BASE_URL=https://wms-api-5ed0.onrender.com`.
+- **Hosted smoke test:** admin, auditor and technician each signed in; the map
+  rendered 25 cells; the auditor dashboard rendered two chart series; shuttle
+  values loaded; the admin user table listed all three demo accounts. No browser
+  console errors or CORS failures occurred.
+- Neon was the original database plan, but Google OAuth rejected the embedded
+  automation browser. Because persistence is already abstracted behind
+  `DATABASE_URL`, the free Render PostgreSQL instance was used instead without
+  changing application code.
+
 ## Remaining uncertainty
 
-- Hosted deployment was not completed at the time this file was first written;
-  it is verified separately before submission. Any provider cold starts or
-  free-tier behaviour are documented in the README.
+- The hosted UI was deployed with the Vercel CLI from the submitted commit;
+  GitHub auto-deploy is not connected, so future pushes require a redeploy.
+- The free Render web service sleeps after inactivity and the free Render
+  PostgreSQL instance expires on 2026-12-28; both limits are documented in the
+  READMEs.
+- Provider cold starts can make the first hosted request slow.
 - Automated browser coverage is Chromium only. The mobile check uses a
   375×812 viewport, not physical iOS/Android devices or Safari.
 - Historical occupancy is synthetic sample data; it is not a reconstruction of
