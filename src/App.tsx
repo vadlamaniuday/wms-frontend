@@ -1,15 +1,33 @@
+import { lazy } from 'react'
 import { Route, Routes } from 'react-router-dom'
 
 import { RequireAuth } from './auth/RequireAuth'
 import { RequireRole } from './auth/RequireRole'
 import { AppLayout } from './components/AppLayout'
 import { AccessDeniedPage } from './pages/AccessDeniedPage'
-import { DashboardPage } from './pages/DashboardPage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
-import { ShuttlePage } from './pages/ShuttlePage'
-import { UsersPage } from './pages/UsersPage'
-import { WarehousePage } from './pages/WarehousePage'
+
+const WarehousePage = lazy(() =>
+  import('./pages/WarehousePage').then((module) => ({
+    default: module.WarehousePage,
+  })),
+)
+const ShuttlePage = lazy(() =>
+  import('./pages/ShuttlePage').then((module) => ({
+    default: module.ShuttlePage,
+  })),
+)
+const DashboardPage = lazy(() =>
+  import('./pages/DashboardPage').then((module) => ({
+    default: module.DashboardPage,
+  })),
+)
+const UsersPage = lazy(() =>
+  import('./pages/UsersPage').then((module) => ({
+    default: module.UsersPage,
+  })),
+)
 
 export default function App() {
   return (

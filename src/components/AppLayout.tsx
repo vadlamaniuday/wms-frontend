@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { useLocation, useNavigate, Outlet } from 'react-router-dom'
 import {
@@ -27,6 +27,7 @@ import ManageAccountsIcon from '@mui/icons-material/ManageAccounts'
 import LogoutIcon from '@mui/icons-material/Logout'
 
 import { useAuth } from '../auth/useAuth'
+import { FullPageLoader } from './FullPageLoader'
 import type { Role } from '../types'
 
 const DRAWER_WIDTH = 248
@@ -273,7 +274,9 @@ export function AppLayout() {
       >
         <Toolbar />
         <Box sx={{ p: { xs: 2, sm: 3 }, maxWidth: 1400, mx: 'auto' }}>
-          <Outlet />
+          <Suspense fallback={<FullPageLoader label="Loading page…" />}>
+            <Outlet />
+          </Suspense>
         </Box>
       </Box>
     </Box>

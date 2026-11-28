@@ -1,0 +1,104 @@
+﻿{
+    "command":  "npm test",
+    "recordedAt":  "2026-11-28",
+    "environment":  {
+                        "browser":  "Chromium (Playwright 1.65.1)",
+                        "workers":  1,
+                        "database":  "fresh SQLite via SQLITE_PATH",
+                        "uiBaseUrl":  "http://127.0.0.1:5174",
+                        "apiBaseUrl":  "http://127.0.0.1:8001"
+                    },
+    "stats":  {
+                  "expected":  14,
+                  "unexpected":  0,
+                  "skipped":  0,
+                  "flaky":  0,
+                  "durationMs":  58769
+              },
+    "tests":  [
+                  {
+                      "file":  "auth.spec.ts",
+                      "title":  "unauthenticated visitors are redirected to the login page",
+                      "status":  "passed",
+                      "durationMs":  1232
+                  },
+                  {
+                      "file":  "auth.spec.ts",
+                      "title":  "invalid credentials are rejected with a readable error",
+                      "status":  "passed",
+                      "durationMs":  1954
+                  },
+                  {
+                      "file":  "auth.spec.ts",
+                      "title":  "technician navigation only shows permitted pages",
+                      "status":  "passed",
+                      "durationMs":  2633
+                  },
+                  {
+                      "file":  "dashboard.spec.ts",
+                      "title":  "auditor sees live statistics and a seven-day chart",
+                      "status":  "passed",
+                      "durationMs":  4486
+                  },
+                  {
+                      "file":  "mobile.spec.ts",
+                      "title":  "mobile layout uses the drawer and does not overflow",
+                      "status":  "passed",
+                      "durationMs":  3072
+                  },
+                  {
+                      "file":  "permissions.spec.ts",
+                      "title":  "auditor is read-only and cannot reach user administration",
+                      "status":  "passed",
+                      "durationMs":  3543
+                  },
+                  {
+                      "file":  "permissions.spec.ts",
+                      "title":  "technician cannot open auditor or admin routes",
+                      "status":  "passed",
+                      "durationMs":  3223
+                  },
+                  {
+                      "file":  "permissions.spec.ts",
+                      "title":  "auditor can open dashboard and shuttle pages",
+                      "status":  "passed",
+                      "durationMs":  4299
+                  },
+                  {
+                      "file":  "permissions.spec.ts",
+                      "title":  "admin can view every section",
+                      "status":  "passed",
+                      "durationMs":  3209
+                  },
+                  {
+                      "file":  "users.spec.ts",
+                      "title":  "admin creates and deactivates a user through the UI",
+                      "status":  "passed",
+                      "durationMs":  7240
+                  },
+                  {
+                      "file":  "warehouse.spec.ts",
+                      "title":  "technician loads a pallet into a free location and unloads it",
+                      "status":  "passed",
+                      "durationMs":  5330
+                  },
+                  {
+                      "file":  "warehouse.spec.ts",
+                      "title":  "duplicate pallet number is rejected with a field error",
+                      "status":  "passed",
+                      "durationMs":  4474
+                  },
+                  {
+                      "file":  "warehouse.spec.ts",
+                      "title":  "A1 is shown as the transfer point, not a storage location",
+                      "status":  "passed",
+                      "durationMs":  2496
+                  },
+                  {
+                      "file":  "warehouse.spec.ts",
+                      "title":  "a change from another session appears within five seconds",
+                      "status":  "passed",
+                      "durationMs":  10101
+                  }
+              ]
+}
