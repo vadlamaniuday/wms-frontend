@@ -8,8 +8,8 @@ them. The API README contains setup details; this file focuses on decisions.
 
 The application models a single 5×5 warehouse floor:
 
-- columns **A–E**, rows **1–5**, giving 25 labelled cells;
-- **A1 is a transient transfer point**, not storage;
+- columns **A–E**, rows **1–5**, giving 25 labelled cells
+- **A1 is a transient transfer point**
 - the remaining **24 cells each hold at most one pallet**;
 - load means palletization at A1 followed by an immediate shuttle transfer to a
   free storage cell;
@@ -120,15 +120,15 @@ erDiagram
 
 ## 4. Permissions
 
-| Capability | Admin | Auditor | Technician |
-| --- | --- | --- | --- |
-| Sign in, view map | yes | yes | yes |
-| View pallet details | yes | yes | yes |
-| View shuttle | yes | yes | yes |
-| Load / unload | yes | **no** | yes |
-| Auditor dashboard and history | yes | yes | **no** |
-| List/create users, change roles | yes | no | no |
-| Reset passwords, deactivate/reactivate | yes | no | no |
+| Capability                             | Admin | Auditor | Technician |
+| -------------------------------------- | ----- | ------- | ---------- |
+| Sign in, view map                      | yes   | yes     | yes        |
+| View pallet details                    | yes   | yes     | yes        |
+| View shuttle                           | yes   | yes     | yes        |
+| Load / unload                          | yes   | **no**  | yes        |
+| Auditor dashboard and history          | yes   | yes     | **no**     |
+| List/create users, change roles        | yes   | no      | no         |
+| Reset passwords, deactivate/reactivate | yes   | no      | no         |
 
 Enforcement is on the API through role permission classes. The UI hides
 inaccessible navigation and renders an "Access denied" screen for forbidden
@@ -199,8 +199,6 @@ No separate "tray clear" step exists, matching the brief.
 - Passwords are checked by Django's validators (minimum length 8, common-password
   and similarity checks).
 - Role changes are allowed only between auditor and technician.
-- Deactivation is a soft "remove access": `is_active = false`, existing tokens
-  deleted, account and history retained.
 - Reactivation restores login without restoring old passwords or tokens.
 - Password resets delete all existing tokens for that user.
 - Guards: no self-deactivation, no self role change, no demotion of an admin
@@ -289,16 +287,14 @@ the last seven days, and how does today's live state compare?"
 
 ## 10. Trade-offs
 
-| Decision | Benefit | Cost |
-| --- | --- | --- |
-| Token auth | Simple cross-origin setup; no CSRF/cookie issues | Token in localStorage; one token per account; logout ends all account sessions |
-| Polling | Simple, robust, no server push infrastructure | Up to 3 seconds of staleness; repeated requests |
-| Global unique identifiers | Unambiguous audit trail | Cannot reuse a pallet number after unload |
-| Soft removal of pallets/users | Preserves history and auditability | More rows; "delete" is not literal |
-| Synthetic seeded history | Reproducible seven-day chart on a fresh DB | Does not reconstruct real past placements |
-| SQLite local / Postgres hosted | Zero-setup local evaluation; durable hosted data | Slight locking differences; documented |
-| Single serial Playwright worker | No warehouse data races | Slower suite (~1 minute) |
-| Lazy routes | Dashboard/Recharts excluded from initial load | Main MUI bundle still ~556 KB; brief loading fallback |
+| Decision                       | Benefit                                          | Cost                                                                           |
+| ------------------------------ | ------------------------------------------------ | ------------------------------------------------------------------------------ |
+| Token auth                     | Simple cross-origin setup; no CSRF/cookie issues | Token in localStorage; one token per account; logout ends all account sessions |
+| Polling                        | Simple, robust, no server push infrastructure    | Up to 3 seconds of staleness; repeated requests                                |
+| Global unique identifiers      | Unambiguous audit trail                          | Cannot reuse a pallet number after unload                                      |
+| Soft removal of pallets/users  | Preserves history and auditability               | More rows; "delete" is not literal                                             |
+| Synthetic seeded history       | Reproducible seven-day chart on a fresh DB       | Does not reconstruct real past placements                                      |
+| SQLite local / Postgres hosted | Zero-setup local evaluation; durable hosted data | Slight locking differences; documented                                         |
 
 ## 11. Deferred work
 
